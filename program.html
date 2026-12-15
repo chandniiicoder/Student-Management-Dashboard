@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Management System</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    margin: 0;
+    padding: 25px;
+    color: #1e293b;
+}
+
+header {
+    background: #1e40af;
+    color: white;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+.stats {
+    display: flex;
+    gap: 20px;
+    margin: 25px 0;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    flex: 1;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #0001;
+}
+
+.card h2 {
+    color: #2563eb;
+}
+
+.container {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+.controls {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+input {
+    padding: 12px;
+    flex: 1;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background: #eff6ff;
+}
+
+@media(max-width:600px) {
+    .stats, .controls {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Student Management System</h1>
+    <p>Manage student information easily</p>
+</header>
+
+<section class="stats">
+    <div class="card">
+        <h3>Total Students</h3>
+        <h2 id="total">5</h2>
+    </div>
+
+    <div class="card">
+        <h3>Departments</h3>
+        <h2>4</h2>
+    </div>
+
+    <div class="card">
+        <h3>Active Students</h3>
+        <h2 id="active">5</h2>
+    </div>
+</section>
+
+<div class="container">
+    <h2>Student Records</h2>
+
+    <div class="controls">
+        <input id="search" placeholder="Search students...">
+        <button onclick="addStudent()">+ Add Student</button>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Department</th>
+                <th>Email</th>
+            </tr>
+        </thead>
+
+        <tbody id="studentList">
+            <tr>
+                <td>1</td>
+                <td>Aarav Sharma</td>
+                <td>CSE</td>
+                <td>aarav@gmail.com</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>Priya Das</td>
+                <td>ME</td>
+                <td>priya@gmail.com</td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>Rahul Roy</td>
+                <td>IT</td>
+                <td>rahul@gmail.com</td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td>Sneha Paul</td>
+                <td>ECE</td>
+                <td>sneha@gmail.com</td>
+            </tr>
+            <tr>
+                <td>5</td>
+                <td>Ankit Sen</td>
+                <td>CSE</td>
+                <td>ankit@gmail.com</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<script>
+const search = document.getElementById("search");
+
+search.addEventListener("input", function() {
+    const value = this.value.toLowerCase();
+
+    document.querySelectorAll("#studentList tr").forEach(row => {
+        row.style.display =
+            row.textContent.toLowerCase().includes(value)
+            ? "" : "none";
+    });
+});
+
+function addStudent() {
+    const name = prompt("Enter student name:");
+    if (!name || !name.trim()) return;
+
+    const department = prompt("Enter department:");
+    if (!department || !department.trim()) return;
+
+    const email = prompt("Enter email:");
+    if (!email || !email.trim()) return;
+
+    const list = document.getElementById("studentList");
+    const id = list.rows.length + 1;
+    const row = list.insertRow();
+
+    [id, name.trim(), department.trim(), email.trim()]
+        .forEach(value => {
+            row.insertCell().textContent = value;
+        });
+
+    document.getElementById("total").textContent = list.rows.length;
+    document.getElementById("active").textContent = list.rows.length;
+}
+</script>
+
+</body>
+</html>
